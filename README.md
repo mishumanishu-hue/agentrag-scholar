@@ -1,4 +1,5 @@
 # 📚 AgentRAG Scholar
+
 **Live demo:** https://agentrag-scholar-kvaczexbxdwzzfsqcaesg5.streamlit.app
 
 A multi-agent RAG system that answers questions from your PDFs with **page-level citations**. A Critic agent scores every answer and triggers a retry if quality is low. Built with LangGraph, ChromaDB and Gemini.
