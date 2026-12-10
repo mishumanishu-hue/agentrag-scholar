@@ -8,6 +8,18 @@ from pipeline import full_app
 from guardrails import check_question
 
 st.set_page_config(page_title="AgentRAG Scholar", page_icon="📚", layout="wide")
+# ---------- user's own API key ----------
+user_key = st.sidebar.text_input(
+    "Your Gemini API key",
+    type="password",
+    help="Free key: aistudio.google.com/apikey",
+)
+if user_key:
+    rag.set_api_key(user_key)
+elif not rag._key:
+    st.sidebar.warning("Please enter your Gemini API key to use this app.")
+    st.info("Enter your free Gemini API key in the left sidebar to start.")
+    st.stop()
 
 # ---------- left side: the document ----------
 with st.sidebar:

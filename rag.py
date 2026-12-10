@@ -11,9 +11,12 @@ load_dotenv()
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 client = chromadb.PersistentClient(path="db")
 _key = os.getenv("GEMINI_API_KEY")
-if not _key:
-    raise RuntimeError("GEMINI_API_KEY not found. Put it in the .env file.")
-llm = genai.Client(api_key=_key)
+llm = genai.Client(api_key=_key) if _key else None
+
+
+def set_api_key(key):
+    global llm
+    llm = genai.Client(api_key=key)
 
 # Settings the self-improving loop will tune later (Day 3)
 SETTINGS = {"chunk_size": 800, "overlap": 100, "top_k": 6}
